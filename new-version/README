@@ -1,0 +1,102 @@
+# Mosquito Egg Detection System – Experimental Pipeline
+
+## Overview
+
+This application is an experimental offline pipeline designed to process and analyze images for mosquito egg detection using a YOLO-based deep learning model. 
+
+It provides a complete workflow from image selection to data logging, including structured ingestion, automated processing, result generation, and reporting.  
+
+Currently, the system operates via manual image selection for controlled testing and validation. The architecture is modular and prepared for seamless migration to automated device-based uploads in future deployments.
+
+---
+
+## Core Capabilities
+
+### 1. Multi-Device Image Management
+- Supports multiple logical devices (e.g., IOT_0001, IOT_0002).  
+- Each device can enqueue multiple images for processing.  
+- Device association is preserved for traceability.
+
+### 2. Intelligent Queue Management
+- Uses SQLite to manage the processing queue.  
+- Prevents duplicate image entries via unique constraints.  
+- Implements batch-based processing for controlled execution.  
+- Tracks processed and unprocessed images with status flags.
+
+### 3. YOLO-Based Mosquito Egg Detection
+- Uses Ultralytics YOLO with a custom-trained model (`best.pt`).  
+- Detects mosquito eggs and overlays:
+  - Bounding boxes
+  - Class labels
+  - Confidence scores  
+- Confidence thresholds are adjustable for sensitivity control.
+
+### 4. Dual Output Image Generation
+The system produces two processed outputs:
+- **Binary Mask Image**: Highlights potential egg regions using black-and-white thresholding.  
+- **Annotated Detection Image**: Shows bounding boxes, labels, and confidence values on the original image.
+
+### 5. Automated Data Logging
+- Generates structured JSON logs for each processed image:
+  - Timestamp  
+  - Device ID  
+  - Egg count  
+  - Paths to raw and processed images  
+- Updates an Excel summary file to track all detection results chronologically.
+
+### 6. Manual File Selection Interface
+- Provides a graphical file selection dialog for controlled image input.  
+- Designed for testing and validation in experimental conditions.  
+- Facilitates easy migration to automated IoT device uploads.
+
+---
+
+## Model Status and Limitations
+- The current YOLO model is **not yet fully optimized for production deployment**.  
+- Model trained primarily on annotated dataset samples.  
+- Detection performance may vary with lighting, image quality, and egg density.  
+- False negatives and inconsistencies are possible.  
+- Further dataset expansion and retraining are required for higher accuracy and robustness.  
+
+This system should be considered an experimental prototype for validation, testing, and system design refinement.
+
+---
+
+## System Workflow Summary
+1. User selects images per device using the file dialog.  
+2. Images are copied to a structured raw directory.  
+3. Queue system registers images for processing.  
+4. YOLO model performs detection.  
+5. Two processed outputs are generated:
+   - Binary mask version  
+   - Annotated detection version  
+6. Results are logged into:
+   - JSON files  
+   - Excel summary file  
+   - SQLite queue  
+7. Queue status updates automatically after processing.
+
+---
+
+## Future Expansion Capability
+- Supports direct image ingestion from IoT devices.  
+- Prepared for automated streaming uploads.  
+- Can integrate with cloud-based storage and real-time dashboards.  
+- Modular design allows easy implementation of continuous monitoring pipelines.
+
+---
+
+## Intended Use
+- Experimental research  
+- Early-stage validation  
+- Model behavior analysis  
+- Workflow testing before production deployment  
+
+**Note**: Not recommended for operational or large-scale field usage until model refinement and accuracy evaluation are completed.
+
+---
+
+## Conclusion
+This application demonstrates a complete proof-of-concept pipeline for mosquito egg detection.  
+
+It integrates AI inference, image processing, structured storage, and reporting. While experimental, it establishes a strong foundation for future scalable, automated implementations.
